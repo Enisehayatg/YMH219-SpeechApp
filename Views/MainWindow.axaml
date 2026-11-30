@@ -1,0 +1,89 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:YMH219.SpeechApp.ViewModels"
+        x:Class="YMH219.SpeechApp.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Title}"
+        Width="820"
+        Height="560"
+        MinWidth="680"
+        MinHeight="460">
+  <DockPanel Margin="20">
+    <!-- Üst Bilgi Alanı -->
+    <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,16">
+      <TextBlock Text="{Binding Title}"
+                 FontSize="22"
+                 FontWeight="SemiBold" />
+      <StackPanel Orientation="Horizontal" Spacing="20">
+        <TextBlock Text="{Binding TtsEngineInfo}" Opacity="0.8" />
+        <TextBlock Text="{Binding SttEngineInfo}" Opacity="0.8" />
+      </StackPanel>
+    </StackPanel>
+
+    <!-- Alt Durum Çubuğu -->
+    <Border DockPanel.Dock="Bottom"
+            Padding="10,8"
+            CornerRadius="6"
+            BorderThickness="1"
+            BorderBrush="#33888888"
+            Margin="0,16,0,0">
+      <TextBlock Text="{Binding StatusMessage}" />
+    </Border>
+
+    <!-- Ana İçerik -->
+    <Grid ColumnDefinitions="*,16,*" RowDefinitions="*">
+      <!-- Text-to-Speech Bölümü -->
+      <Border Grid.Column="0"
+              Padding="14"
+              CornerRadius="8"
+              BorderThickness="1"
+              BorderBrush="#33888888">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top"
+                     Text="Text-to-Speech (Metinden Sese)"
+                     FontSize="16"
+                     FontWeight="Medium"
+                     Margin="0,0,0,10" />
+          <StackPanel DockPanel.Dock="Bottom"
+                      Orientation="Horizontal"
+                      Spacing="8"
+                      Margin="0,10,0,0">
+            <Button Content="Seslendir" IsEnabled="False" />
+            <Button Content="Durdur" IsEnabled="False" />
+          </StackPanel>
+          <TextBox Text="{Binding InputText}"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   Watermark="Seslendirmek istediğiniz metni yazın..." />
+        </DockPanel>
+      </Border>
+
+      <!-- Speech-to-Text Bölümü -->
+      <Border Grid.Column="2"
+              Padding="14"
+              CornerRadius="8"
+              BorderThickness="1"
+              BorderBrush="#33888888">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top"
+                     Text="Speech-to-Text (Sesten Metne)"
+                     FontSize="16"
+                     FontWeight="Medium"
+                     Margin="0,0,0,10" />
+          <StackPanel DockPanel.Dock="Bottom"
+                      Orientation="Horizontal"
+                      Spacing="8"
+                      Margin="0,10,0,0">
+            <Button Content="Dinlemeyi Başlat" IsEnabled="False" />
+            <Button Content="Durdur" IsEnabled="False" />
+          </StackPanel>
+          <TextBox Text="{Binding RecognizedText}"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   IsReadOnly="True"
+                   Watermark="Tanınan konuşma metni burada görüntülenecek..." />
+        </DockPanel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</Window>
