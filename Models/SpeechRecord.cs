@@ -19,6 +19,20 @@ public class SpeechRecord
     public bool IsSuccess { get; private set; }
     public string? ErrorMessage { get; private set; }
 
+    public string FormattedTimestamp => CreatedAt.ToString("HH:mm:ss");
+
+    public string TimestampedText => $"[{FormattedTimestamp}] {Text}";
+
+    public string SummaryLine
+    {
+        get
+        {
+            var modeLabel = Direction == SpeechDirection.TextToSpeech ? "TTS" : "STT";
+            var status = IsSuccess ? "OK" : "HATA";
+            return $"[{FormattedTimestamp}] [{modeLabel} • {Platform} • {status}] {Text}";
+        }
+    }
+
     public SpeechRecord(
         SpeechDirection direction,
         string text,
@@ -63,9 +77,5 @@ public class SpeechRecord
             : errorMessage.Trim();
     }
 
-    public override string ToString()
-    {
-        var modeLabel = Direction == SpeechDirection.TextToSpeech ? "TTS" : "STT";
-        return $"[{CreatedAt:HH:mm:ss}] ({modeLabel} - {Platform}) {Text}";
-    }
+    public override string ToString() => SummaryLine;
 }

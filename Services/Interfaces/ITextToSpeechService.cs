@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using YMH219.SpeechApp.Models;
 
 namespace YMH219.SpeechApp.Services.Interfaces;
 
@@ -20,6 +21,11 @@ public interface ITextToSpeechService
     string EngineName { get; }
 
     /// <summary>
+    /// Gets the recorded speech history managed by this service.
+    /// </summary>
+    IReadOnlyList<SpeechRecord> Records { get; }
+
+    /// <summary>
     /// Speaks the specified text asynchronously using the active platform engine.
     /// </summary>
     Task SpeakAsync(
@@ -29,7 +35,7 @@ public interface ITextToSpeechService
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Stops any ongoing speech playback.
+    /// Stops any ongoing speech playback immediately.
     /// </summary>
     Task StopAsync();
 

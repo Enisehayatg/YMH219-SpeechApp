@@ -9,6 +9,9 @@ namespace YMH219.SpeechApp;
 
 public partial class App : Application
 {
+    private TextToSpeechService? _ttsService;
+    private SpeechToTextService? _sttService;
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -18,13 +21,19 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            var ttsService = new TextToSpeechService();
-            var sttService = new SpeechToTextService();
-            var viewModel = new MainWindowViewModel(ttsService, sttService);
+            _ttsService = new TextToSpeechService();
+            _sttService = new SpeechToTextService();
+            var viewModel = new MainWindowViewModel(_ttsService, _sttService);
 
             desktop.MainWindow = new MainWindow
             {
                 DataContext = viewModel
+            };
+
+            desktop.Exit += (_, _) =>
+            {
+                _ttsService?.Dispose();
+                _sttService?.Dispose();
             };
         }
 

@@ -25,3 +25,15 @@ public enum SupportedSpeechPlatform
     Windows,
     Unsupported
 }
+
+/// <summary>
+/// Represents the high-level UI operation state for the status badge.
+/// </summary>
+public enum AppOperationState
+{
+    Ready,
+    Speaking,
+    Listening,
+    Success,
+    Error
+}

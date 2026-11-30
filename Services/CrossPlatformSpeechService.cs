@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using YMH219.SpeechApp.Models;
 
 namespace YMH219.SpeechApp.Services;
 
 /// <summary>
 /// Abstract base class providing cross-platform detection, validation,
-/// and shared history tracking for speech services on macOS and Windows.
+/// process lifecycle helpers, and shared history tracking for speech services.
 /// </summary>
 public abstract class CrossPlatformSpeechService
 {
@@ -18,7 +19,7 @@ public abstract class CrossPlatformSpeechService
     public SupportedSpeechPlatform CurrentPlatform { get; }
 
     /// <summary>
-    /// Gets the human-readable description of the platform backend planned for this service.
+    /// Gets the human-readable description of the platform backend used by this service.
     /// </summary>
     public abstract string EngineName { get; }
 
@@ -73,6 +74,48 @@ public abstract class CrossPlatformSpeechService
         }
 
         return text.Trim();
+    }
+
+    /// <summary>
+    /// Extracts the raw platform voice name from a formatted display string such as "Yelda (tr_TR)".
+    /// </summary>
+    protected static string? ExtractVoiceName(string? formattedVoice)
+    {
+        if (string.IsNullOrWhiteSpace(formattedVoice))
+        {
+            return null;
+        }
+
+        var trimmed = formattedVoice.Trim();
+        var parenIndex = trimmed.LastIndexOf(" (", StringComparison.Ordinal);
+        return parenIndex > 0 ? trimmed[..parenIndex].Trim() : trimmed;
+    }
+
+    /// <summary>
+    /// Safely terminates an external process if it is still running.
+    /// </summary>
+    protected static void SafeKillProcess(Process? process)
+    {
+        if (process is null)
+        {
+            return;
+        }
+
+        try
+        {
+            if (!process.HasExited)
+            {
+                process.Kill(entireProcessTree: true);
+            }
+        }
+        catch
+        {
+            // Process already exited or cannot be terminated.
+        }
+        finally
+        {
+            process.Dispose();
+        }
     }
 
     /// <summary>
